@@ -7,7 +7,19 @@
   <groupId>RoseMary.DWES</groupId>
   <artifactId>RoseMary</artifactId>
   <version>0.0.1-SNAPSHOT</version>
+ <dependencies>
+       <dependency>
+        <groupId>org.hibernate.orm</groupId>
+        <artifactId>hibernate-core</artifactId>
+        <version>7.4.14.Final</version>
+    </dependency>
 
+    <dependency>
+        <groupId>org.mariadb.jdbc</groupId>
+        <artifactId>mariadb-java-client</artifactId>
+        <version>4.0.0</version>
+    </dependency>
+    </dependencies>
   <packaging>war</packaging>
 
   <name>RoseMary</name>
