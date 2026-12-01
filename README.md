@@ -48,15 +48,15 @@ El proyecto tiene como finalidad aplicar los conocimientos adquiridos sobre prog
 
 ## Tecnologías
 
-| Área                     | Tecnología              |
-| ------------------------- | ------------------------ |
-| Servidor                  | Apache Tomcat            |
-| Lenguaje de la lógica    | Java 17 (Servlets y JSP) |
-| Lenguaje de la apariencia | HTML y CSS               |
-| Framework de persistencia | Hibernate / JPA          |
-| Base de datos             | MySQL / MariaDB          |
-| Gestión del proyecto     | Maven                    |
-| Arquitectura              | MVC                      |
+| Área                     | Tecnología               |
+| ------------------------- | ------------------------- |
+| Servidor                  | Apache Tomcat             |
+| Lenguaje de la lógica    | Java 21 (Servlets y JSP) |
+| Lenguaje de la apariencia | HTML y CSS                |
+| Framework de persistencia | Hibernate / JPA           |
+| Base de datos             | MySQL / MariaDB           |
+| Gestión del proyecto     | Maven                     |
+| Arquitectura              | MVC                       |
 
 ---
 
