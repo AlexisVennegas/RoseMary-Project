@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<!DOCTYPE hibernate-configuration PUBLIC
+    "-//Hibernate/Hibernate Configuration DTD 3.0//EN"
+    "http://www.hibernate.org/dtd/hibernate-configuration-3.0.dtd">
+
+<hibernate-configuration>
+
+    <session-factory>
+
+        <!-- Driver de MariaDB -->
+        <property name="connection.driver_class">
+            org.mariadb.jdbc.Driver
+        </property>
+
+        <!-- Conexión a la base de datos -->
+        <property name="connection.url">
+            jdbc:mariadb://127.0.0.1:3307/rosemary
+        </property>
+
+        <!-- Credenciales -->
+        <property name="connection.username">root</property>
+        <property name="connection.password">root</property>
+
+        <!-- Dialecto -->
+        <property name="dialect">
+            org.hibernate.dialect.MariaDBDialect
+        </property>
+
+        <!-- Mostrar consultas SQL -->
+        <property name="hibernate.show_sql">true</property>
+
+        <!-- No usamos mapeo XML -->
+        <!-- <mapping resource="ejemplo01/Profesor.hbm.xml"/> -->
+        <!-- <mapping class="ejemplo01.Profesor"/> -->
+
+    </session-factory>
+
+</hibernate-configuration>
