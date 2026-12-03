@@ -1,46 +1,44 @@
 package model;
 
-
 import jakarta.persistence.*;
 
 @Entity
-@Table(name="usuario")
+@Table(name = "usuario")
+@Inheritance(strategy = InheritanceType.JOINED)
 public class Usuario {
 
     @Id
-    @Column(name="id")
     @GeneratedValue(strategy = GenerationType.IDENTITY)
-    private int id;
+    @Column(name = "id")
+    private Long id;
 
-    @Column(name="nombre")
+    @Column(name = "nombre", nullable = false)
     private String nombre;
 
-    @Column(name="email")
+    @Column(name = "email", nullable = false, unique = true)
     private String email;
 
-    @Column(name="password_hash")
-    private String password_hash;
+    @Column(name = "password_hash", nullable = false)
+    private String passwordHash;
 
-    @Column(name="rol")
+    @Column(name = "rol", nullable = false)
     private String rol;
 
-    public Usuario(String nombre, String email, String password_hash, String rol) {
+    public Usuario() {
+    }
 
+    public Usuario(String nombre, String email, String passwordHash, String rol) {
         this.nombre = nombre;
         this.email = email;
-        this.password_hash = password_hash;
+        this.passwordHash = passwordHash;
         this.rol = rol;
     }
 
-    public Usuario() {
-
-    }
-
-    public int getId() {
+    public Long getId() {
         return id;
     }
 
-    public void setId(int id) {
+    public void setId(Long id) {
         this.id = id;
     }
 
@@ -60,12 +58,12 @@ public class Usuario {
         this.email = email;
     }
 
-    public String getPassword_hash() {
-        return password_hash;
+    public String getPasswordHash() {
+        return passwordHash;
     }
 
-    public void setPassword_hash(String password_hash) {
-        this.password_hash = password_hash;
+    public void setPasswordHash(String passwordHash) {
+        this.passwordHash = passwordHash;
     }
 
     public String getRol() {
@@ -82,7 +80,6 @@ public class Usuario {
                 "id=" + id +
                 ", nombre='" + nombre + '\'' +
                 ", email='" + email + '\'' +
-                ", password_hash='" + password_hash + '\'' +
                 ", rol='" + rol + '\'' +
                 '}';
     }

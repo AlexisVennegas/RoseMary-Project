@@ -9,9 +9,9 @@ import java.time.LocalDateTime;
 public class Pedido {
 
     @Id
-    @Column(name = "id_pedido")
     @GeneratedValue(strategy = GenerationType.IDENTITY)
-    private int idPedido;
+    @Column(name = "id_pedido")
+    private Long idPedido;
 
     @ManyToOne
     @JoinColumn(name = "id_usuario")
@@ -37,11 +37,11 @@ public class Pedido {
         this.total = total;
     }
 
-    public int getIdPedido() {
+    public Long getIdPedido() {
         return idPedido;
     }
 
-    public void setIdPedido(int idPedido) {
+    public void setIdPedido(Long idPedido) {
         this.idPedido = idPedido;
     }
 

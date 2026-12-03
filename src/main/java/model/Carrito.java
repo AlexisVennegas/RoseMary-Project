@@ -1,40 +1,47 @@
 package model;
 
-
 import jakarta.persistence.*;
 
 @Entity
-@Table(name="carrito")
+@Table(name = "carrito")
 public class Carrito {
 
     @Id
-    @Column(name="id_carrito")
-    private int id_carrito;
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    @Column(name = "id_carrito")
+    private Long idCarrito;
 
-
-    @ManyToOne(fetch = FetchType.LAZY, optional = false)
-    @JoinColumn(name = "id_usuario", nullable = false)
+    @ManyToOne(fetch = FetchType.LAZY)
+    @JoinColumn(name = "id_usuario")
     private Cliente cliente;
 
-    public Carrito(int id_carrito, int id_usuario) {
-        this.id_carrito = id_carrito;
+    public Carrito() {
     }
 
-    public Carrito(){};
-
-    public int getId_carrito() {
-        return id_carrito;
+    public Carrito(Cliente cliente) {
+        this.cliente = cliente;
     }
 
-    public void setId_carrito(int id_carrito) {
-        this.id_carrito = id_carrito;
+    public Long getIdCarrito() {
+        return idCarrito;
+    }
+
+    public void setIdCarrito(Long idCarrito) {
+        this.idCarrito = idCarrito;
+    }
+
+    public Cliente getCliente() {
+        return cliente;
+    }
+
+    public void setCliente(Cliente cliente) {
+        this.cliente = cliente;
     }
 
     @Override
     public String toString() {
         return "Carrito{" +
-                "id_carrito=" + id_carrito +
-                ", cliente=" + cliente +
+                "idCarrito=" + idCarrito +
                 '}';
     }
 }

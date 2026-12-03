@@ -34,6 +34,16 @@
         <!-- Validar tablas -->
         <property name="hibernate.hbm2ddl.auto">validate</property>
 
+        <!-- Entidades -->
+        <mapping class="model.Usuario"/>
+        <mapping class="model.Cliente"/>
+        <mapping class="model.Administrador"/>
+        <mapping class="model.Categoria"/>
+        <mapping class="model.Flor"/>
+        <mapping class="model.Carrito"/>
+        <mapping class="model.Pedido"/>
+        <mapping class="model.DetallePedido"/>
+
     </session-factory>
 
 </hibernate-configuration>
