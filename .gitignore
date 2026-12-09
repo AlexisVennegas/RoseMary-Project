@@ -2,5 +2,10 @@
 .env
 
 .idea/
+<<<<<<< HEAD
 target/
 *.iml
+=======
+*.iml
+target/
+>>>>>>> a49477dc0c0178ae2676ee9e556df7a79432d07a
