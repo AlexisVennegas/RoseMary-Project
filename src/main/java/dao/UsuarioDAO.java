@@ -9,11 +9,7 @@ import java.util.List;
 
 public class UsuarioDAO {
 
-<<<<<<< HEAD
-    //GUARDA USUARIO
-=======
     // GUARDA USUARIO
->>>>>>> a49477dc0c0178ae2676ee9e556df7a79432d07a
     public void guardarUsuario(Usuario usuario) {
 
         Transaction transaction = null;
@@ -36,11 +32,7 @@ public class UsuarioDAO {
         }
     }
 
-<<<<<<< HEAD
-    //BUSCA POR ID
-=======
     // BUSCA POR ID
->>>>>>> a49477dc0c0178ae2676ee9e556df7a79432d07a
     public Usuario buscarPorId(Long id) {
 
         try (Session session = HibernateUtil.getSessionFactory().openSession()) {
@@ -50,32 +42,20 @@ public class UsuarioDAO {
         }
     }
 
-<<<<<<< HEAD
-    //OBTIENE TODOS LOS USUARIOS
-=======
     // OBTIENE TODOS LOS USUARIOS
->>>>>>> a49477dc0c0178ae2676ee9e556df7a79432d07a
     public List<Usuario> obtenerTodos() {
 
         try (Session session = HibernateUtil.getSessionFactory().openSession()) {
 
-<<<<<<< HEAD
-            return session.createQuery("FROM Usuario", Usuario.class)
-=======
             return session.createQuery(
                             "FROM Usuario",
                             Usuario.class)
->>>>>>> a49477dc0c0178ae2676ee9e556df7a79432d07a
                     .list();
 
         }
     }
 
-<<<<<<< HEAD
-    //BUSCAR POR EMAIL
-=======
     // BUSCAR POR EMAIL
->>>>>>> a49477dc0c0178ae2676ee9e556df7a79432d07a
     public Usuario buscarPorEmail(String email) {
 
         try (Session session = HibernateUtil.getSessionFactory().openSession()) {
@@ -89,11 +69,7 @@ public class UsuarioDAO {
         }
     }
 
-<<<<<<< HEAD
-    //ACTUALIZAR EL USUARIO
-=======
     // ACTUALIZAR USUARIO
->>>>>>> a49477dc0c0178ae2676ee9e556df7a79432d07a
     public void actualizarUsuario(Usuario usuario) {
 
         Transaction transaction = null;
