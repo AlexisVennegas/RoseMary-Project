@@ -31,6 +31,7 @@
         <property name="hibernate.show_sql">true</property>
         <property name="hibernate.format_sql">true</property>
 
+<<<<<<< HEAD
         <!-- Validar tablas -->
         <property name="hibernate.hbm2ddl.auto">validate</property>
 
@@ -38,12 +39,22 @@
         <mapping class="model.Usuario"/>
         <mapping class="model.Cliente"/>
         <mapping class="model.Administrador"/>
+=======
+        <!-- No usamos mapeo XML -->
+        <!-- <mapping resource="ejemplo01/Profesor.hbm.xml"/> -->
+        <!-- <mapping class="ejemplo01.Profesor"/> -->
+        <mapping class="model.Usuario"/>
+        <mapping class="model.Cliente"/>
+>>>>>>> 59005581927ad6880293c65381ca35f30644179a
         <mapping class="model.Categoria"/>
         <mapping class="model.Flor"/>
         <mapping class="model.Carrito"/>
         <mapping class="model.Pedido"/>
         <mapping class="model.DetallePedido"/>
+<<<<<<< HEAD
 
+=======
+>>>>>>> 59005581927ad6880293c65381ca35f30644179a
     </session-factory>
 
 </hibernate-configuration>
