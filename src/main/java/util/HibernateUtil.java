@@ -1,5 +1,6 @@
 package util;
 
+import model.Usuario;
 import org.hibernate.SessionFactory;
 import org.hibernate.cfg.Configuration;
 
@@ -13,6 +14,7 @@ public class HibernateUtil {
 
             return new Configuration()
                     .configure("hibernate.cfg.xml")
+                    .addAnnotatedClass(Usuario.class)
                     .buildSessionFactory();
 
         } catch (Exception e) {

@@ -6,56 +6,26 @@
 
 <hibernate-configuration>
 
-    <session-factory>
+        <session-factory>
 
-        <!-- Driver -->
-        <property name="connection.driver_class">
-            org.mariadb.jdbc.Driver
-        </property>
+                <property name="connection.driver_class">
+                        org.mariadb.jdbc.Driver
+                </property>
 
-        <!-- Base de datos -->
-        <property name="connection.url">
-            jdbc:mariadb://127.0.0.1:3307/rosemary
-        </property>
+                <property name="connection.url">
+                        jdbc:mariadb://127.0.0.1:3306/rosemary
+                </property>
 
-        <!-- Usuario -->
-        <property name="connection.username">root</property>
-        <property name="connection.password">root</property>
+                <property name="connection.username">rosemary</property>
 
-        <!-- Dialecto -->
-        <property name="dialect">
-            org.hibernate.dialect.MariaDBDialect
-        </property>
+                <property name="connection.password">rosemary123</property>
 
-        <!-- Mostrar consultas -->
-        <property name="hibernate.show_sql">true</property>
-        <property name="hibernate.format_sql">true</property>
+                <property name="dialect">
+                        org.hibernate.dialect.MariaDBDialect
+                </property>
 
-<<<<<<< HEAD
-        <!-- Validar tablas -->
-        <property name="hibernate.hbm2ddl.auto">validate</property>
+                <property name="hibernate.show_sql">true</property>
 
-        <!-- Entidades -->
-        <mapping class="model.Usuario"/>
-        <mapping class="model.Cliente"/>
-        <mapping class="model.Administrador"/>
-=======
-        <!-- No usamos mapeo XML -->
-        <!-- <mapping resource="ejemplo01/Profesor.hbm.xml"/> -->
-        <!-- <mapping class="ejemplo01.Profesor"/> -->
-        <mapping class="model.Usuario"/>
-        <mapping class="model.Cliente"/>
->>>>>>> 59005581927ad6880293c65381ca35f30644179a
-        <mapping class="model.Categoria"/>
-        <mapping class="model.Flor"/>
-        <mapping class="model.Carrito"/>
-        <mapping class="model.Pedido"/>
-        <mapping class="model.DetallePedido"/>
-<<<<<<< HEAD
-
-=======
->>>>>>> 59005581927ad6880293c65381ca35f30644179a
-    </session-factory>
+        </session-factory>
 
 </hibernate-configuration>
-
