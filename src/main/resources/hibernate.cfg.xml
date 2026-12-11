@@ -33,7 +33,13 @@
         <!-- No usamos mapeo XML -->
         <!-- <mapping resource="ejemplo01/Profesor.hbm.xml"/> -->
         <!-- <mapping class="ejemplo01.Profesor"/> -->
-
+        <mapping class="model.Usuario"/>
+        <mapping class="model.Cliente"/>
+        <mapping class="model.Categoria"/>
+        <mapping class="model.Flor"/>
+        <mapping class="model.Carrito"/>
+        <mapping class="model.Pedido"/>
+        <mapping class="model.DetallePedido"/>
     </session-factory>
 
 </hibernate-configuration>

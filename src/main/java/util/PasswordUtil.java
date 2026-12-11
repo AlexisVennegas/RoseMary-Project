@@ -23,4 +23,15 @@ public final class PasswordUtil {
             return false;
         }
     }
+    public static void main(String[] args) {
+        if (args.length > 0) {
+            for (String a : args) System.out.println(a + "  ->  " + hash(a));
+            return;
+        }
+        String h = hash("Secreta123");
+        System.out.println("Hash:            " + h);
+        System.out.println("Longitud:        " + h.length() + " (debe ser 60)");
+        System.out.println("Contraseña buena: " + verificar("Secreta123", h) + " (debe ser true)");
+        System.out.println("Contraseña mala:  " + verificar("otra", h) + " (debe ser false)");
+    }
 }
