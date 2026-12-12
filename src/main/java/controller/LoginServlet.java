@@ -8,6 +8,7 @@ import javax.servlet.http.HttpServletRequest;
 import javax.servlet.http.HttpServletResponse;
 import javax.servlet.http.HttpSession;
 import model.Usuario;
+import util.AuthServices;
 
 import java.io.IOException;
 
@@ -19,12 +20,7 @@ public class LoginServlet extends HttpServlet {
     *   guarda el usuario conectado, redirige.
     */
 
-    private UsuarioDAO usuarioDAO;
 
-    @Override
-    public void init() {
-        usuarioDAO = new UsuarioDAO();
-    }
 
     @Override
     protected void doPost(HttpServletRequest request,
@@ -34,32 +30,16 @@ public class LoginServlet extends HttpServlet {
         String email = request.getParameter("email");
         String password = request.getParameter("password");
 
-        Usuario usuario = usuarioDAO.buscarPorEmail(email);
+        AuthServices auth = new AuthServices();
+        Usuario usuario = auth.autenticar(email, password);
 
         if (usuario == null) {
-
-            request.setAttribute("error",
-                    "Usuario o contraseña incorrectos");
-
-            request.getRequestDispatcher("login.jsp")
-                    .forward(request, response);
-
-            return;
-        }
-
-        if (!usuario.getPassword_hash().equals(password)) {
-
-            request.setAttribute("error",
-                    "Usuario o contraseña incorrectos");
-
-            request.getRequestDispatcher("login.jsp")
-                    .forward(request, response);
-
+            request.setAttribute("error", "Usuario o contraseña incorrectos");
+            request.getRequestDispatcher("login.jsp").forward(request, response);
             return;
         }
 
         HttpSession session = request.getSession();
-
         session.setAttribute("usuario", usuario);
 
         response.sendRedirect("index.jsp");

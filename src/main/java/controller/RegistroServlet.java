@@ -7,18 +7,13 @@ import javax.servlet.http.HttpServlet;
 import javax.servlet.http.HttpServletRequest;
 import javax.servlet.http.HttpServletResponse;
 import model.Usuario;
+import util.AuthServices;
+import util.ValidacionException;
 
 import java.io.IOException;
 
 @WebServlet("/registro")
 public class RegistroServlet extends HttpServlet {
-
-    private UsuarioDAO usuarioDAO;
-
-    @Override
-    public void init() {
-        usuarioDAO = new UsuarioDAO();
-    }
 
     @Override
     protected void doPost(HttpServletRequest request,
@@ -28,29 +23,18 @@ public class RegistroServlet extends HttpServlet {
         String nombre = request.getParameter("nombre");
         String email = request.getParameter("email");
         String password = request.getParameter("password");
+        String password2 = request.getParameter("password2");
+       // Usuario usuarioExistente = usuarioDAO.buscarPorEmail(email);
+        AuthServices auth = new AuthServices();
 
-        Usuario usuarioExistente = usuarioDAO.buscarPorEmail(email);
 
-        if (usuarioExistente != null) {
+        try {
+            auth.registrar(nombre, email, password, password2);
+            response.sendRedirect("login.jsp");
 
-            request.setAttribute("error",
-                    "Ya existe una cuenta con ese email");
-
-            request.getRequestDispatcher("registro.jsp")
-                    .forward(request, response);
-
-            return;
+        } catch (ValidacionException e) {
+            request.setAttribute("error", e.getMessage());
+            request.getRequestDispatcher("registro.jsp").forward(request, response);
         }
-
-        Usuario usuario = new Usuario(
-                nombre,
-                email,
-                password,
-                "CLIENTE"
-        );
-
-        usuarioDAO.guardarUsuario(usuario);
-
-        response.sendRedirect("login.jsp");
     }
 }

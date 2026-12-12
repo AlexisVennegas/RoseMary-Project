@@ -26,7 +26,11 @@
     <input type="password" name="password" required>
 
     <br><br>
-
+<label>Repite la contraseña:</label>
+<input type="password" name="password2" required>
+   <br><br>
+   <p style="color:red">${error}</p>
+      <br><br>
     <button type="submit">
         Registrarse
     </button>

@@ -4,9 +4,9 @@ import java.io.IOException;
 import java.util.List;
 
 import dao.FlorDAO;
-import jakarta.servlet.*;
-import jakarta.servlet.annotation.WebServlet;
-import jakarta.servlet.http.*;
+import javax.servlet.ServletException;
+import javax.servlet.annotation.WebServlet;
+import javax.servlet.http.*;
 import model.Flor;
 
 // url con la que se entra al catalogo desde el navegador
