@@ -1,5 +1,7 @@
 package controller;
 
+import dao.CarritoDAO;
+import dao.FlorDAO;
 import dao.UsuarioDAO;
 import javax.servlet.ServletException;
 import javax.servlet.annotation.WebServlet;
@@ -7,10 +9,16 @@ import javax.servlet.http.HttpServlet;
 import javax.servlet.http.HttpServletRequest;
 import javax.servlet.http.HttpServletResponse;
 import javax.servlet.http.HttpSession;
+
+import model.CarritoFlor;
+import model.Flor;
 import model.Usuario;
 import util.AuthServices;
 
 import java.io.IOException;
+import java.math.BigDecimal;
+import java.util.ArrayList;
+import java.util.List;
 
 @WebServlet("/login")
 public class LoginServlet extends HttpServlet {
@@ -21,7 +29,6 @@ public class LoginServlet extends HttpServlet {
     */
 
 
-
     @Override
     protected void doPost(HttpServletRequest request,
                           HttpServletResponse response)
@@ -29,6 +36,8 @@ public class LoginServlet extends HttpServlet {
 
         String email = request.getParameter("email");
         String password = request.getParameter("password");
+
+
 
         AuthServices auth = new AuthServices();
         Usuario usuario = auth.autenticar(email, password);
@@ -42,6 +51,6 @@ public class LoginServlet extends HttpServlet {
         HttpSession session = request.getSession();
         session.setAttribute("usuario", usuario);
 
-        response.sendRedirect("index.jsp");
+        response.sendRedirect("inicio");
     }
 }

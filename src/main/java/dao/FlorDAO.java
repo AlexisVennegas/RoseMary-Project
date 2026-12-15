@@ -8,6 +8,7 @@ import model.Flor;
 import util.HibernateUtil;
 
 public class FlorDAO {
+
     public List<Flor> listarTodas() {
         // try con recursos para que cierre sola la sesion aunque falle algo
         try (Session session = HibernateUtil.getSessionFactory().openSession()) {

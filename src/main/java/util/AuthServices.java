@@ -1,6 +1,7 @@
 package util;
 
 import dao.UsuarioDAO;
+import model.Cliente;
 import model.Usuario;
 
 public class AuthServices {
@@ -31,8 +32,7 @@ public class AuthServices {
         if (usuarioDao.buscarPorEmail(email) != null) throw new ValidacionException("Ya existe una cuenta con ese correo");
 
         // El rol siempre lo decide el servidor: nunca se lee del formulario.
-        Usuario nuevo = new Usuario(nombre, email, PasswordUtil.hash(pass), "CLIENTE");
-        System.out.println(">>> HASH QUE SE VA A GUARDAR: " + nuevo.getPasswordHash());
+        Cliente nuevo = new Cliente(nombre, email, PasswordUtil.hash(pass), "CLIENTE");
         usuarioDao.guardarUsuario(nuevo);
         return nuevo;
     }

@@ -13,12 +13,12 @@
 <form action="login" method="post">
 
     <label>Email:</label>
-    <input type="email" name="email" required>
+    <input type="email" name="email" value="alexis5@gmail.com" required>
 
     <br><br>
 
     <label>Contraseña:</label>
-    <input type="password" name="password" required>
+    <input type="password" name="password" value="123456789" required>
 
     <br><br>
 
