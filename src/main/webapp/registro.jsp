@@ -1,46 +1,207 @@
 <%@ page contentType="text/html;charset=UTF-8" language="java" %>
 
+<%@ page import="model.Usuario" %>
+
+<%
+    Usuario usuario = (Usuario) session.getAttribute("usuario");
+%>
+
 <!DOCTYPE html>
-<html>
+<html lang="es">
+
 <head>
+
     <meta charset="UTF-8">
+
     <title>Registro - RoseMary</title>
+
+    <link rel="stylesheet" href="css/registro.css">
+
 </head>
+
 <body>
 
-<h1>Crear cuenta</h1>
+<header>
 
-<form action="registro" method="post">
+    <div class="barra-superior">
+        <p>Que sigan floreciendo las cosas bonitas.</p>
+    </div>
 
-    <label>Nombre:</label>
-    <input type="text" name="nombre" required>
+    <nav class="navbar">
 
-    <br><br>
+        <div class="menu-izquierda">
+            <a href="#">Ramos</a>
+            <a href="#">Eventos</a>
+            <a href="#">Catálogo</a>
+            <a href="#">Crea tu ramo</a>
+        </div>
 
-    <label>Email:</label>
-    <input type="email" name="email" required>
+        <div class="logo">
+            <a href="index.jsp">
+                <img src="imagenes/logo.png" alt="Logo RoseMary">
+            </a>
+        </div>
 
-    <br><br>
+        <div class="menu-derecha">
 
-    <label>Contraseña:</label>
-    <input type="password" name="password" required>
+            <button class="btn-busqueda">
+                <img src="imagenes/lupa.png" alt="Buscar">
+            </button>
 
-    <br><br>
-<label>Repite la contraseña:</label>
-<input type="password" name="password2" required>
-   <br><br>
-   <p style="color:red">${error}</p>
-      <br><br>
-    <button type="submit">
-        Registrarse
-    </button>
+            <a href="#">Contacto</a>
 
-</form>
+            <button class="btn-cesta">
+                Cesta
+            </button>
 
-<p>
-    ¿Ya tienes cuenta?
-    <a href="login.jsp">Inicia sesión aquí</a>
-</p>
+            <% if (usuario != null) { %>
+
+                <a href="logout" class="btn-login">
+                    <img src="imagenes/rosa_para_login.png" alt="Perfil">
+                </a>
+
+            <% } else { %>
+
+                <a href="login.jsp" class="btn-login">
+                    <img src="imagenes/rosa_para_login.png" alt="Login">
+                </a>
+
+            <% } %>
+
+        </div>
+
+    </nav>
+
+</header>
+
+<main class="registro-container">
+
+    <div class="contenido-registro">
+
+        <div class="cabecera-registro">
+
+            <h1>Crear una cuenta</h1>
+
+            <p id = "frase_introductoria">
+                Regístrate para gestionar tus pedidos y recibir
+                nuestras novedades
+            </p>
+
+        </div>
+        <br>
+        <div class="registro-contenido">
+
+            <section class="formulario-registro">
+
+                <%
+                String error = (String) request.getAttribute("error");
+                if(error != null){
+                %>
+
+                <p class="mensaje-error">
+                    <%= error %>
+                </p>
+
+                <%
+                }
+                %>
+
+                <form action="registro" method="post">
+
+                    <label for="nombre">
+                        Nombre completo
+                    </label>
+
+                    <input
+                            type="text"
+                            id="nombre"
+                            name="nombre"
+                            placeholder="Ej: Sofía García"
+                            required>
+
+                    <label for="email">
+                        Correo electrónico
+                    </label>
+
+                    <input
+                            type="email"
+                            id="email"
+                            name="email"
+                            placeholder="ejemplo@correo.com"
+                            required>
+
+                    <label for="password">
+                        Contraseña
+                    </label>
+
+                    <input
+                            type="password"
+                            id="password"
+                            name="password"
+                            placeholder="Mínimo 8 caracteres"
+                            minlength="8"
+                            required>
+
+                    <label for="confirmPassword">
+                        Confirmar contraseña
+                    </label>
+
+                    <input
+                            type="password"
+                            id="confirmPassword"
+                            name="password2"
+                            minlength="8"
+                            required>
+
+                    <div class="checkbox-grupo">
+
+                        <input
+                                type="checkbox"
+                                id="terminos"
+                                required>
+
+                        <label for="terminos">
+                            Acepto los Términos y condiciones y la Política de privacidad.
+                        </label>
+
+                    </div>
+
+                    <br>
+
+                    <div class="checkbox-grupo">
+
+                        <input
+                                type="checkbox"
+                                id="newsletter">
+
+                        <label for="newsletter">
+                            Quiero recibir ofertas exclusivas y novedades de RoseMary
+                            por correo electrónico.
+                        </label>
+
+                    </div>
+
+                    <button type="submit">
+                        Registrarse
+                    </button>
+
+                    <p class="texto-login">
+                        ¿Ya tienes cuenta?
+                        <a href="login.jsp">
+                            Inicia sesión
+                        </a>
+                    </p>
+
+                </form>
+
+            </section>
+
+        </div>
+
+    </div>
+
+</main>
 
 </body>
+
 </html>

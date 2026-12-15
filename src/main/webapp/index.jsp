@@ -1,135 +1,266 @@
 <%@ page contentType="text/html;charset=UTF-8" language="java" %>
-<%@ taglib prefix="c" uri="http://java.sun.com/jsp/jstl/core" %>
-<%@ taglib prefix="fmt" uri="http://java.sun.com/jsp/jstl/fmt" %>
 <%@ page import="model.Usuario" %>
 
 <%
     Usuario usuario = (Usuario) session.getAttribute("usuario");
-
 %>
 
 <!DOCTYPE html>
-<html>
+<html lang="es">
+
 <head>
     <meta charset="UTF-8">
-    <title>Inicio - RoseMary</title>
+    <title>RoseMary</title>
+
+    <link rel="stylesheet" href="css/index.css">
 </head>
- <style>
-        body { font-family: sans-serif; margin: 20px; }
-        .contenedor { display: flex; gap: 30px; align-items: flex-start; }
-        main { flex: 2; }
-        aside { flex: 1; border: 1px solid #ccc; border-radius: 8px; padding: 12px; }
-        table { border-collapse: collapse; width: 100%; }
-        th, td { border-bottom: 1px solid #ddd; padding: 6px; text-align: left; }
-        input[type=number] { width: 60px; }
-    </style>
+
 <body>
 
-<h1>Bienvenido a RoseMary</h1>
+<header>
+
+    <div class="barra-superior">
+        <p>Que sigan floreciendo las cosas bonitas.</p>
+    </div>
+
+    <nav class="navbar">
+
+        <div class="menu-izquierda">
+            <a href="#">Ramos</a>
+            <a href="#">Eventos</a>
+            <a href="#">Catálogo</a>
+            <a href="#">Crea tu ramo</a>
+        </div>
+
+        <div class="logo">
+            <img src="imagenes/logo.png" alt="Logo RoseMary">
+        </div>
+
+        <div class="menu-derecha">
+
+            <button class="btn-busqueda">
+                <img src="imagenes/lupa.png" alt="Buscar">
+            </button>
+
+            <a href="#">Contacto</a>
+
+            <button class="btn-cesta">
+                Cesta
+            </button>
+
+            <% if (usuario != null) { %>
+
+                <div class="perfil-usuario">
+
+                    <a href="perfil.jsp" class="btn-login">
+
+                        <img src="imagenes/rosa_para_login.png" alt="Perfil">
+
+                        <span class="nombre-usuario">
+                            <%= usuario.getNombre().split(" ")[0] %>
+                        </span>
+
+                    </a>
+
+                </div>
+
+            <% } else { %>
+
+                <a href="login.jsp" class="btn-login">
+                    <img src="imagenes/rosa_para_login.png" alt="Login">
+                </a>
+
+            <% } %>
+
+        </div>
+
+    </nav>
+
+</header>
+
+<main>
+
+    <section class="hero">
+
+        <div class="hero-texto">
+
+            <p class="subtitulo">
+                FLORES PARA LO QUE SIENTES
+            </p>
+
+            <h1>
+                Hay cosas que <br>
+                se dicen mejor <br>
+                con flores.
+            </h1>
+
+            <p class="descripcion">
+                Ramos de temporada, manos que cuidan y pequeños
+                detalles que convierten un día cualquiera en especial.
+            </p>
+
+            <button class="btn-descubrir">
+                Descubre los ramos
+            </button>
+
+        </div>
+
+        <div class="hero-imagen">
+            <img src="imagenes/ramo_inicio.png" alt="Ramo principal">
+        </div>
+
+    </section>
+
+    <section class="beneficios">
+
+        <div>01 &nbsp; Flores de temporada</div>
+        <div>02 &nbsp; Cada ramo, único</div>
+        <div>03 &nbsp; Preparados a mano</div>
+        <div>04 &nbsp; Detalles con intención</div>
+
+    </section>
 
 
-<%
-    if (usuario != null) {
-%>
+    <section class="ramos">
 
-    <p>Usuario conectado: <%= usuario.getNombre() %></p>
+        <div class="titulo-seccion">
 
-    <a href="logout">Cerrar sesión</a>
+            <div>
+                <p class="subtitulo-seccion">
+                    UN POCO DE NATURALEZA, MUCHO QUE SENTIR
+                </p>
 
-<%
-    } else {
-%>
+                <h2>Encuentra tu ramo favorito</h2>
+            </div>
 
-    <p>No has iniciado sesión.</p>
+            <a href="#" class="ver-ramos">
+                Ver todos los ramos
+                <span>↗</span>
+            </a>
 
-    <a href="login.jsp">Iniciar sesión</a>
+        </div>
 
-<%
-    }
-%>
 
-<div class="contenedor">
+        <div class="tarjetas-ramos">
 
-    <!-- ===== LISTA DE FLORES ===== -->
-    <main>
-        <h2>Flores</h2>
-        <table>
-            <tr>
-                <th>Nombre</th>
-                <th>Precio</th>
-                <th>Stock</th>
-                <th>Añadir</th>
-            </tr>
-            <c:forEach var="f" items="${flores}">
-                <tr>
-                    <td><c:out value="${f.nombre}"/></td>
-                    <td><fmt:formatNumber value="${f.precio}" minFractionDigits="2" maxFractionDigits="2"/> €</td>
-                    <td><c:out value="${f.stock}"/></td>
-                    <td>
-                        <c:if test="${not empty sessionScope.usuario}">
-                            <form action="carrito" method="post">
-                                <input type="hidden" name="accion" value="agregar">
-                                <input type="hidden" name="idFlor" value="${f.id}">
-                                <input type="number" name="cantidad" value="1" min="1" max="99">
-                                <button type="submit">Añadir</button>
-                            </form>
-                        </c:if>
-                    </td>
-                </tr>
-            </c:forEach>
-        </table>
-    </main>
+            <article class="ramo">
 
-    <!-- ===== CARRITO DEL USUARIO ===== -->
-    <aside>
-        <h2>Tu carrito</h2>
+                <img src="imagenes/ramo_rosa.png" alt="ramo_rosa">
 
-        <c:choose>
-            <c:when test="${empty sessionScope.usuario}">
-                <p>Inicia sesión para usar el carrito.</p>
-            </c:when>
+                <h3>Brisa rosa</h3>
 
-            <c:when test="${empty lineas}">
-                <p>Tu carrito está vacío.</p>
-            </c:when>
+                <p>Rosas y flores en tonos suaves</p>
 
-            <c:otherwise>
-                <table>
-                    <tr>
-                        <th>Flor</th>
-                        <th>Cant.</th>
-                        <th>Subtotal</th>
-                        <th></th>
-                    </tr>
-                    <c:forEach var="l" items="${lineas}">
-                        <tr>
-                            <td><c:out value="${l.flor.nombre}"/></td>
-                            <td>
-                                <form action="carrito" method="post">
-                                    <input type="hidden" name="accion" value="actualizar">
-                                    <input type="hidden" name="idLinea" value="${l.id}">
-                                    <input type="number" name="cantidad" value="${l.cantidad}" min="1" max="99">
-                                    <button type="submit">OK</button>
-                                </form>
-                            </td>
-                            <td><fmt:formatNumber value="${l.flor.precio * l.cantidad}" minFractionDigits="2" maxFractionDigits="2"/> €</td>
-                            <td>
-                                <form action="carrito" method="post">
-                                    <input type="hidden" name="accion" value="eliminar">
-                                    <input type="hidden" name="idLinea" value="${l.id}">
-                                    <button type="submit">Quitar</button>
-                                </form>
-                            </td>
-                        </tr>
-                    </c:forEach>
-                </table>
-                <p><strong>Total:
-                    <fmt:formatNumber value="${total}" minFractionDigits="2" maxFractionDigits="2"/> €</strong></p>
-            </c:otherwise>
-        </c:choose>
-    </aside>
+                <span>Desde 36 €</span>
 
-</div>
+            </article>
+
+
+            <article class="ramo">
+
+                <img src="imagenes/ramo_amarillo.png" alt="ramo_amarillo">
+
+                <h3>Luz de abril</h3>
+
+                <p>Una mezcla alegre y delicada</p>
+
+                <span>Desde 42 €</span>
+
+            </article>
+
+
+            <article class="ramo">
+
+                <img src="imagenes/ramo_verde.png" alt="ramo_verde">
+
+                <h3>Jardín silvestre</h3>
+
+                <p>Flores con un espíritu libre</p>
+
+                <span>Desde 39 €</span>
+
+            </article>
+
+        </div>
+
+    </section>
+
+
+    <section class="historia">
+
+        <div class="historia-imagen">
+
+            <img src="imagenes/florista.png" alt="Florista">
+
+        </div>
+
+        <div class="historia-texto">
+
+            <p class="subtitulo-seccion">
+                EL ALMA DE ROSEMARY
+            </p>
+
+            <h2>
+                Flores, manos<br>
+                y mucho cariño.
+            </h2>
+
+            <p>
+                Nos gusta la belleza de lo sencillo,
+                elegir cada flor, combinar sus matices y
+                dejar que la naturaleza marque el ritmo.
+                Así nace cada ramo de RoseMary.
+            </p>
+            <br>
+            <a class="btn-crear">
+                Crea tu propio ramo →
+            </a>
+
+        </div>
+
+    </section>
+
+
+    <section class="newsletter">
+
+        <div>
+
+            <h2>Que sigan floreciendo las cosas bonitas.</h2>
+            <br>
+            <p>
+                Ideas para cuidar tus flores y novedades de temporada.
+            </p>
+
+        </div>
+
+        <form>
+
+            <input
+                    type="email"
+                    placeholder="Tu correo electrónico">
+
+            <button type="submit">
+                Suscribirme
+            </button>
+
+        </form>
+
+    </section>
+
+
+</main>
+
+<footer>
+
+    <div class="footer-logo">
+        <img src="imagenes/logo.png" alt="Logo RoseMary">
+    </div>
+
+    <p>
+        Flores para acompañar tu vida.
+    </p>
+
+</footer>
 
 </body>
 </html>

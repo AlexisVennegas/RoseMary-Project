@@ -91,4 +91,28 @@ public class UsuarioDAO {
             e.printStackTrace();
         }
     }
+
+    //ELIMINAR USUARIO
+    public void eliminarUsuario(Usuario usuario) {
+
+        Transaction transaction = null;
+
+        try(Session session =
+                    HibernateUtil.getSessionFactory().openSession()) {
+
+            transaction = session.beginTransaction();
+
+            session.remove(usuario);
+
+            transaction.commit();
+
+        } catch (Exception e) {
+
+            if(transaction != null) {
+                transaction.rollback();
+            }
+
+            e.printStackTrace();
+        }
+    }
 }

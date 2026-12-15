@@ -1,0 +1,360 @@
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;500;600&display=swap');
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Georgia, serif;
+    background-color: #FFF8F4;
+    color: #2F2A2D;
+}
+
+  /* BARRA SUPERIOR */
+
+.barra-superior {
+    background-color: #A7AA92;
+    color: #2F2A2D;
+    text-align: center;
+    padding: 8px;
+    font-size: 12px;
+}
+
+    /* NAVBAR */
+
+.navbar {
+    height: 90px;
+    background-color: #FFF8F4;
+
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+
+    padding: 0 50px;
+
+    border-bottom: 1px solid #e5ded8;
+}
+.menu-derecha{
+    justify-content: flex-end;
+}
+
+.menu-izquierda,
+.menu-derecha {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    gap: 25px;
+}
+
+.menu-izquierda a,
+.menu-derecha a {
+    text-decoration: none;
+    color: #2F2A2D;
+    font-size: 14px;
+}
+
+.menu-izquierda a:hover,
+.menu-derecha a:hover {
+    color: #597050;
+}
+
+.logo{
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.logo img{
+    width: 220px;
+}
+
+
+.btn-busqueda,
+.btn-cesta {
+    border: none;
+    background: transparent;
+    cursor: pointer;
+    width: 20px;
+    height: 20px;
+}
+
+.btn-login{
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    text-decoration:none;
+    margin-left: 10px;
+}
+
+.btn-busqueda img {
+    width: 16px;
+    height: 16px;
+}
+
+.btn-login img {
+    width: 30px;
+    height: 30px;
+}
+
+.btn-cesta {
+    color: #2F2A2D;
+    font-size: 14px;
+}
+
+    /* HERO */
+
+.hero {
+    display: flex;
+    min-height: 550px;
+}
+
+.hero-texto {
+    width: 50%;
+    background-color: #F8C6AF;
+
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+
+    padding: 70px;
+}
+
+.subtitulo {
+    font-size: 12px;
+    letter-spacing: 2px;
+    margin-bottom: 20px;
+    color: #597050;
+}
+
+.hero-texto h1 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 65px;
+    color: #597050;
+    line-height: 1.1;
+    margin-bottom: 25px;
+    font-weight: 400;
+}
+
+.descripcion {
+    max-width: 450px;
+    line-height: 1.6;
+    color: #2F2A2D;
+    margin-bottom: 30px;
+}
+
+.btn-descubrir {
+    width: 220px;
+    padding: 15px;
+
+    background-color: #597050;
+    color: white;
+
+    border: none;
+    border-radius: 30px;
+
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.btn-descubrir:hover {
+    background-color: #A1B795;
+}
+
+.btn-crear {
+    width: 220px;
+    padding: 15px;
+
+    background-color: #597050;
+    color: white;
+
+    border: none;
+    border-radius: 30px;
+
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.btn-crear:hover {
+    background-color: #A1B795;
+}
+
+.hero-imagen {
+    width: 50%;
+}
+
+.hero-imagen img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+    /* FOOTER*/
+
+footer {
+    background-color: #FFF8F4;
+    text-align: center;
+    padding: 40px;
+    border-top: 1px solid #ddd;
+}
+
+.footer-logo img {
+    width: 180px;
+    margin-bottom: 15px;
+}
+
+footer p {
+    color: #597050;
+}
+
+.beneficios{
+    background:#A1B795;
+    display:flex;
+    justify-content:space-around;
+    padding:25px;
+}
+
+.ramos{
+    padding:80px;
+}
+
+.titulo-seccion{
+    display:flex;
+    justify-content:space-between;
+    align-items:flex-end;
+    margin-bottom:40px;
+}
+
+.titulo-seccion h2{
+    font-size:52px;
+    color:#597050;
+    font-weight:normal;
+}
+
+.subtitulo-seccion{
+    font-size:12px;
+    color:#597050;
+    margin-bottom:12px;
+}
+
+.tarjetas-ramos{
+    display:flex;
+    gap:30px;
+}
+
+.ramo{
+    flex:1;
+}
+
+.ramo img{
+    width:100%;
+    display:block;
+}
+
+.ramo h3{
+    margin-top:15px;
+    color:#597050;
+    font-size:32px;
+    font-weight:normal;
+}
+
+.ramo p{
+    margin-top:10px;
+}
+
+.ramo span{
+    display:block;
+    margin-top:12px;
+}
+
+.historia{
+    display:flex;
+}
+
+.historia-imagen,
+.historia-texto{
+    width:50%;
+}
+
+.historia-imagen img{
+    width:100%;
+    height:100%;
+    object-fit:cover;
+}
+
+.historia-texto{
+    background:#A1B795;
+    padding:80px;
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+}
+
+.historia-texto h2{
+    font-size:60px;
+    color:#597050;
+    font-weight:normal;
+    margin:20px 0;
+}
+
+.newsletter{
+    padding:70px;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+}
+
+.newsletter h2{
+    font-size:50px;
+    color:#597050;
+    font-weight:normal;
+}
+
+.newsletter form{
+    display:flex;
+    gap:15px;
+}
+
+.newsletter input{
+    padding:15px;
+    width:300px;
+}
+
+.newsletter button{
+    padding:15px 30px;
+    background:#597050;
+    color:white;
+    border:none;
+    border-radius:30px;
+}
+
+.ver-ramos{
+    text-decoration: none;
+    color: #597050;
+    font-size: 13px;
+    font-weight: 500;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.perfil-usuario{
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    justify-content:center;
+}
+
+.btn-login{
+    display:flex;
+    justify-content:center;
+    align-items:center;
+}
+
+.nombre-usuario{
+    font-size:11px;
+    color:#597050;
+    margin-top:4px;
+    line-height:1;
+}

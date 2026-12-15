@@ -1,37 +1,129 @@
 <%@ page contentType="text/html;charset=UTF-8" language="java" %>
+<%@ page import="model.Usuario" %>
+
+<%
+    Usuario usuario = (Usuario) session.getAttribute("usuario");
+%>
 
 <!DOCTYPE html>
-<html>
+<html lang="es">
+
 <head>
+
     <meta charset="UTF-8">
+
     <title>Login - RoseMary</title>
+
+    <link rel="stylesheet" href="css/login.css">
+
 </head>
+
 <body>
 
-<h1>Iniciar Sesión</h1>
+<header>
 
-<form action="login" method="post">
+    <div class="barra-superior">
+        <p>Que sigan floreciendo las cosas bonitas.</p>
+    </div>
 
-    <label>Email:</label>
-    <input type="email" name="email" value="alexis5@gmail.com" required>
+    <nav class="navbar">
 
-    <br><br>
+        <div class="menu-izquierda">
+            <a href="#">Ramos</a>
+            <a href="#">Eventos</a>
+            <a href="#">Catálogo</a>
+            <a href="#">Crea tu ramo</a>
+        </div>
 
-    <label>Contraseña:</label>
-    <input type="password" name="password" value="123456789" required>
+        <div class="logo">
+            <a href="index.jsp">
+                <img src="imagenes/logo.png" alt="Logo RoseMary">
+            </a>
+        </div>
 
-    <br><br>
+        <div class="menu-derecha">
 
-    <button type="submit">
-        Iniciar sesión
-    </button>
+            <button class="btn-busqueda">
+                <img src="imagenes/lupa.png" alt="Buscar">
+            </button>
 
-</form>
+            <a href="#">Contacto</a>
 
-<p>
-    ¿No tienes cuenta?
-    <a href="registro.jsp">Regístrate aquí</a>
-</p>
+            <button class="btn-cesta">
+                Cesta
+            </button>
+
+            <% if (usuario != null) { %>
+
+                <a href="logout" class="btn-login">
+                    <img src="imagenes/rosa_para_login.png" alt="Perfil">
+                </a>
+
+            <% } else { %>
+
+                <a href="login.jsp" class="btn-login">
+                    <img src="imagenes/rosa_para_login.png" alt="Login">
+                </a>
+
+            <% } %>
+
+        </div>
+
+    </nav>
+
+</header>
+
+<main class="login-container">
+
+    <div class="contenido-login">
+
+        <h1>Iniciar sesión</h1>
+
+        <p id="frase_introductoria">
+            Accede a tu cuenta para gestionar tus pedidos
+            y descubrir nuevas flores.
+        </p>
+
+        <section class="formulario-login">
+
+            <form action="login" method="post">
+
+                <label>Email</label>
+
+                <input
+                        type="email"
+                        name="email"
+                        required>
+
+                <label>Contraseña</label>
+
+                <input
+                        type="password"
+                        name="password"
+                        required>
+
+                <button type="submit">
+                    Iniciar sesión
+                </button>
+
+                <p class="texto-login">
+
+                    ¿No tienes cuenta?
+
+                    <a href="registro.jsp">
+                        Regístrate aquí
+                    </a>
+
+                </p>
+
+            </form>
+
+        </section>
+
+    </div>
+
+</main>
 
 </body>
+
 </html>
