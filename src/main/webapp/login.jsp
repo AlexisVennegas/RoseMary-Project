@@ -29,7 +29,7 @@
     <nav class="navbar">
 
         <div class="menu-izquierda">
-            <a href="#">Catálogo</a>
+            <a href="catalogo">Catálogo</a>
             <a href="#">Crea tu ramo</a>
         </div>
 
@@ -95,6 +95,16 @@
                         type="password"
                         name="password"
                         required>
+
+                <!-- Mensaje de error si el inicio de sesión falla -->
+
+                <% if (request.getAttribute("error") != null) { %>
+
+                    <p class="mensaje-error">
+                        <%= request.getAttribute("error") %>
+                    </p>
+
+                <% } %>
 
                 <button type="submit">
                     Iniciar sesión

@@ -113,4 +113,63 @@ public class FlorDAO {
             return false;
         }
     }
+
+    // Busca las flores aplicando los filtros seleccionados
+    public List<Flor> filtrarFlores(String buscar, String precio, Long idEvento) {
+
+        try (Session session = HibernateUtil.getSessionFactory().openSession()) {
+
+            String hql = "SELECT DISTINCT f FROM Flor f";
+
+            // Si se ha elegido un evento, relacionamos las flores con él
+            if (idEvento != null) {
+                hql += " JOIN f.eventos e";
+            }
+
+            hql += " WHERE 1=1";
+
+            // Filtro por nombre
+            if (buscar != null && !buscar.trim().isEmpty()) {
+                hql += " AND LOWER(f.nombre) LIKE :buscar";
+            }
+
+            // Filtro por evento
+            if (idEvento != null) {
+                hql += " AND e.id = :idEvento";
+            }
+
+            // Filtro por precio
+            if ("hasta2".equals(precio)) {
+                hql += " AND f.precio <= 2";
+
+            } else if ("2a3".equals(precio)) {
+                hql += " AND f.precio > 2 AND f.precio <= 3";
+
+            } else if ("3a5".equals(precio)) {
+                hql += " AND f.precio > 3 AND f.precio <= 5";
+
+            } else if ("mas5".equals(precio)) {
+                hql += " AND f.precio > 5";
+            }
+
+            hql += " ORDER BY f.nombre";
+
+            Query<Flor> query = session.createQuery(hql, Flor.class);
+
+            if (buscar != null && !buscar.trim().isEmpty()) {
+                query.setParameter("buscar", "%" + buscar.trim().toLowerCase() + "%");
+            }
+
+            if (idEvento != null) {
+                query.setParameter("idEvento", idEvento);
+            }
+
+            return query.getResultList();
+
+        } catch (Exception e) {
+            e.printStackTrace();
+            return Collections.emptyList();
+        }
+    }
+
 }

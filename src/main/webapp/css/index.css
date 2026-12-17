@@ -138,28 +138,13 @@ body {
     margin-bottom: 30px;
 }
 
-.btn-descubrir {
-    width: 220px;
-    padding: 15px;
+/* BOTON DESCUBRE LOS RAMOS */
 
-    background-color: #597050;
-    color: white;
-
-    border: none;
-    border-radius: 30px;
-
-    cursor: pointer;
-    transition: 0.3s;
-}
-
-.btn-descubrir:hover {
-    background-color: #A1B795;
-    text-decoration:underline;
-}
-
+.btn-descubrir,
 .btn-crear {
-    width: 220px;
-    padding: 15px;
+    display: inline-block;
+    width: fit-content;
+    padding: 14px 25px;
 
     background-color: #597050;
     color: white;
@@ -167,14 +152,20 @@ body {
     border: none;
     border-radius: 30px;
 
+    font-family: Georgia, serif;
+    font-size: 13px;
+    text-decoration: none;
+
     cursor: pointer;
-    transition: 0.3s;
+    transition: background-color 0.3s;
 }
 
+.btn-descubrir:hover,
 .btn-crear:hover {
     background-color: #A1B795;
-    text-decoration:underline;
+    text-decoration: underline;
 }
+
 
 .hero-imagen {
     width: 50%;

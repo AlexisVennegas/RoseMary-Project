@@ -26,7 +26,7 @@
     <nav class="navbar">
 
         <div class="menu-izquierda">
-            <a href="#">Catálogo</a>
+            <a href="catalogo">Catálogo</a>
             <a href="#">Crea tu ramo</a>
         </div>
 
@@ -105,9 +105,10 @@
                 detalles que convierten un día cualquiera en especial.
             </p>
 
-            <button class="btn-descubrir">
-                Descubre los ramos
-            </button>
+            <a href="catalogo" class="btn-descubrir">
+                <span>Descubre los ramos ↗ </span>
+            </a>
+
 
         </div>
 
@@ -218,8 +219,9 @@
                 Así nace cada ramo de RoseMary.
             </p>
             <br>
-            <a class="btn-crear">
-                Crea tu propio ramo →
+
+            <a href="#" class="btn-crear">
+                <span>Crear tu propio ramo ↗ </span>
             </a>
 
         </div>

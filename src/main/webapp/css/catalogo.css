@@ -1,0 +1,525 @@
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;500;600&display=swap');
+
+/* ESTILOS GENERALES */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Georgia, serif;
+    background-color: #FFF8F4;
+    color: #2F2A2D;
+}
+
+/* BARRA SUPERIOR */
+
+.barra-superior {
+    background-color: #A7AA92;
+    color: #2F2A2D;
+    text-align: center;
+    padding: 8px;
+    font-size: 12px;
+}
+
+/* NAVBAR */
+
+.navbar {
+    height: 90px;
+    background-color: #FFF8F4;
+
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+
+    padding: 0 50px;
+    border-bottom: 1px solid #e5ded8;
+}
+
+.menu-izquierda,
+.menu-derecha {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    gap: 25px;
+}
+
+.menu-derecha {
+    justify-content: flex-end;
+}
+
+.menu-izquierda a,
+.menu-derecha a {
+    text-decoration: none;
+    color: #2F2A2D;
+    font-size: 14px;
+}
+
+.menu-izquierda a:hover,
+.menu-derecha a:hover {
+    color: #597050;
+    text-decoration: underline;
+}
+
+.logo {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.logo img {
+    width: 220px;
+}
+
+.btn-login {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    margin-left: 10px;
+}
+
+.btn-login img {
+    width: 30px;
+    height: 30px;
+}
+
+/* CONTENEDOR PRINCIPAL */
+
+.catalogo-container {
+    width: 100%;
+}
+
+/* PRESENTACION DEL CATALOGO */
+
+.catalogo-presentacion {
+    background-color: #F8C6AF;
+    text-align: center;
+    padding: 80px 20px;
+}
+
+.catalogo-presentacion .subtitulo {
+    font-size: 12px;
+    letter-spacing: 3px;
+    color: #597050;
+    margin-bottom: 15px;
+}
+
+.catalogo-presentacion h1 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 72px;
+    font-weight: 400;
+    color: #597050;
+    margin-bottom: 20px;
+}
+
+.catalogo-presentacion p {
+    max-width: 550px;
+    margin: 0 auto;
+    line-height: 1.7;
+    font-size: 15px;
+}
+
+/* SECCION DE FILTROS */
+
+.catalogo-filtros {
+    padding: 55px 80px;
+    background-color: #FFF8F4;
+
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    gap: 25px;
+
+    border-bottom: 1px solid #e5ded8;
+}
+
+.catalogo-filtros h2 {
+    width: 100%;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 38px;
+    font-weight: 400;
+    color: #597050;
+    margin-bottom: 10px;
+}
+
+/* FORMULARIOS Y FILTROS */
+
+.catalogo-filtros form {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 15px;
+    width: 100%;
+}
+
+.catalogo-filtros label {
+    font-size: 13px;
+    color: #597050;
+    font-weight: bold;
+}
+
+.catalogo-filtros input,
+.catalogo-filtros select {
+    height: 45px;
+    padding: 10px 15px;
+
+    background-color: white;
+    border: 1px solid #d9d2cc;
+    border-radius: 6px;
+
+    font-family: Georgia, serif;
+    font-size: 13px;
+    color: #2F2A2D;
+
+    outline: none;
+}
+
+.catalogo-filtros input {
+    width: 230px;
+}
+
+.catalogo-filtros select {
+    width: 200px;
+    cursor: pointer;
+}
+
+.catalogo-filtros input:focus,
+.catalogo-filtros select:focus {
+    border-color: #597050;
+}
+
+/* BOTONES DE BUSQUEDA Y FILTROS */
+
+.catalogo-filtros button {
+    background-color: #597050;
+    color: white;
+
+    border: none;
+    border-radius: 25px;
+
+    padding: 11px 25px;
+    font-family: Georgia, serif;
+    font-size: 13px;
+
+    cursor: pointer;
+    transition: background-color 0.3s;
+}
+
+.catalogo-filtros button:hover {
+    background-color: #A1B795;
+    text-decoration: underline;
+}
+
+/* LISTADO DE FLORES */
+
+.catalogo-flores {
+    padding: 70px 80px 100px;
+}
+
+.catalogo-flores h2 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 52px;
+    font-weight: 400;
+    color: #597050;
+    margin-bottom: 40px;
+}
+
+/* CUADRICULA DE FLORES */
+
+.tarjetas-flores {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 25px;
+}
+
+/* TARJETA INDIVIDUAL */
+
+.tarjeta-flor {
+    background-color: white;
+    border: 1px solid #eee5df;
+    border-radius: 10px;
+    overflow: hidden;
+
+    display: flex;
+    flex-direction: column;
+
+    transition: transform 0.3s, box-shadow 0.3s;
+}
+
+.tarjeta-flor:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 25px rgba(47, 42, 45, 0.08);
+}
+
+/* IMAGEN DE LA FLOR */
+
+.flor-imagen {
+    width: 100%;
+    height: 320px;
+    background-color: white;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    overflow: hidden;
+}
+
+.flor-imagen img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    object-position: center;
+    padding: 10px;
+    display: block;
+}
+
+/* INFORMACION DE LA FLOR */
+
+.flor-informacion {
+    padding: 25px;
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+}
+
+.flor-informacion h3 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 32px;
+    font-weight: 500;
+    color: #597050;
+    margin-bottom: 12px;
+}
+
+.flor-descripcion {
+    font-size: 13px;
+    line-height: 1.7;
+    color: #625b5e;
+    margin-bottom: 20px;
+    flex: 1;
+}
+
+/* PRECIO */
+
+.flor-precio {
+    font-size: 18px;
+    color: #597050;
+    font-weight: bold;
+    margin-bottom: 12px;
+}
+
+/* DISPONIBILIDAD */
+
+.flor-disponible {
+    color: #597050;
+    font-size: 12px;
+    margin-bottom: 20px;
+}
+
+.flor-agotada {
+    color: #b44c4c;
+    font-size: 12px;
+    margin-bottom: 20px;
+}
+
+/* BOTON AÑADIR A LA CESTA */
+
+.btn-agregar {
+    width: 100%;
+    padding: 14px;
+
+    background-color: #597050;
+    color: white;
+
+    border: none;
+    border-radius: 30px;
+
+    font-family: Georgia, serif;
+    font-size: 13px;
+
+    cursor: pointer;
+    transition: background-color 0.3s;
+}
+
+.btn-agregar:hover {
+    background-color: #A1B795;
+    text-decoration: underline;
+}
+
+.tarjeta-flor button:disabled {
+    width: 100%;
+    padding: 14px;
+
+    background-color: #d4d4d4;
+    color: #666;
+
+    border: none;
+    border-radius: 30px;
+
+    cursor: not-allowed;
+}
+
+/* SIN RESULTADOS */
+
+.sin-resultados {
+    grid-column: 1 / -1;
+    text-align: center;
+    padding: 60px 20px;
+
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 28px;
+    color: #597050;
+}
+
+/* FOOTER */
+
+footer {
+    background-color: #FFF8F4;
+    text-align: center;
+    padding: 40px;
+    border-top: 1px solid #ddd;
+}
+
+.footer-logo img {
+    width: 180px;
+    margin-bottom: 15px;
+}
+
+footer p {
+    color: #597050;
+    font-size: 14px;
+}
+
+/* RESPONSIVE PARA TABLETS */
+
+@media (max-width: 1000px) {
+
+    .navbar {
+        padding: 0 25px;
+    }
+
+    .menu-izquierda,
+    .menu-derecha {
+        gap: 12px;
+    }
+
+    .logo img {
+        width: 160px;
+    }
+
+    .catalogo-filtros {
+        padding: 40px;
+    }
+
+    .catalogo-flores {
+        padding: 60px 40px;
+    }
+
+    .tarjetas-flores {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 25px;
+    }
+}
+
+/* RESPONSIVE PARA MOVILES */
+
+@media (max-width: 600px) {
+
+    .navbar {
+        height: auto;
+        flex-wrap: wrap;
+        justify-content: center;
+        padding: 20px;
+        gap: 20px;
+    }
+
+    .logo {
+        order: -1;
+        width: 100%;
+    }
+
+    .logo img {
+        width: 180px;
+    }
+
+    .menu-izquierda,
+    .menu-derecha {
+        flex: 0 0 100%;
+        justify-content: center;
+        flex-wrap: wrap;
+        gap: 15px;
+    }
+
+    .catalogo-presentacion {
+        padding: 55px 20px;
+    }
+
+    .catalogo-presentacion h1 {
+        font-size: 50px;
+    }
+
+    .catalogo-filtros {
+        padding: 30px 20px;
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .catalogo-filtros h2 {
+        font-size: 32px;
+    }
+
+    .catalogo-filtros input,
+    .catalogo-filtros select {
+        width: 100%;
+    }
+
+    .catalogo-flores {
+        padding: 45px 20px;
+    }
+
+    .catalogo-flores h2 {
+        font-size: 40px;
+    }
+
+    .tarjetas-flores {
+        grid-template-columns: 1fr;
+        gap: 25px;
+    }
+
+    .flor-imagen {
+        height: 300px;
+    }
+}
+
+/* BOTON LIMPIAR FILTROS */
+
+.btn-limpiar {
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+
+    padding: 11px 25px;
+    background-color: transparent;
+    color: #597050;
+
+    border: 1px solid #597050;
+    border-radius: 25px;
+
+    font-family: Georgia, serif;
+    font-size: 13px;
+    text-decoration: none;
+
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.btn-limpiar:hover {
+    background-color: #A1B795;
+    color: white;
+    border-color: #A1B795;
+    text-decoration: underline;
+}

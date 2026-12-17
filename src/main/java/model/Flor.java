@@ -2,6 +2,8 @@ package model;
 
 import jakarta.persistence.*;
 import java.math.BigDecimal;
+import java.util.Set;
+import java.util.HashSet;
 
 @Entity
 @Table(name = "flor")
@@ -98,6 +100,23 @@ public class Flor {
 
     public void setCategoria(Categoria categoria) {
         this.categoria = categoria;
+    }
+
+    // Eventos para los que puede utilizarse esta flor
+    @ManyToMany
+    @JoinTable(
+            name = "flor_evento",
+            joinColumns = @JoinColumn(name = "id_flor"),
+            inverseJoinColumns = @JoinColumn(name = "id_evento")
+    )
+    private Set<Evento> eventos = new HashSet<>();
+
+    public Set<Evento> getEventos() {
+        return eventos;
+    }
+
+    public void setEventos(Set<Evento> eventos) {
+        this.eventos = eventos;
     }
 
     @Override

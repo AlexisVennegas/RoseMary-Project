@@ -34,7 +34,7 @@
     <nav class="navbar">
 
         <div class="menu-izquierda">
-            <a href="#">Catálogo</a>
+            <a href="catalogo">Catálogo</a>
             <a href="#">Crea tu ramo</a>
         </div>
 

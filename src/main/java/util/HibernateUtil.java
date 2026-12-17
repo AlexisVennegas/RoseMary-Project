@@ -20,6 +20,7 @@ public class HibernateUtil {
                     .addAnnotatedClass(Flor.class)
                     .addAnnotatedClass(Carrito.class)
                     .addAnnotatedClass(CarritoFlor.class)
+                    .addAnnotatedClass(Evento.class)
                     .buildSessionFactory();
 
         } catch (Exception e) {

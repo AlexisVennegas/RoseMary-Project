@@ -43,7 +43,9 @@ public class LoginServlet extends HttpServlet {
         Usuario usuario = auth.autenticar(email, password);
 
         if (usuario == null) {
-            request.setAttribute("error", "Usuario o contraseña incorrectos");
+            // Si el correo o la contraseña no coinciden, muestro un error
+            request.setAttribute("error", "El correo electrónico o la contraseña no son correctos.");
+
             request.getRequestDispatcher("login.jsp").forward(request, response);
             return;
         }
