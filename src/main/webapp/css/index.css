@@ -58,6 +58,7 @@ body {
 .menu-izquierda a:hover,
 .menu-derecha a:hover {
     color: #597050;
+    text-decoration:underline;
 }
 
 .logo{
@@ -71,8 +72,7 @@ body {
 }
 
 
-.btn-busqueda,
-.btn-cesta {
+.btn-busqueda{
     border: none;
     background: transparent;
     cursor: pointer;
@@ -97,12 +97,6 @@ body {
     width: 30px;
     height: 30px;
 }
-
-.btn-cesta {
-    color: #2F2A2D;
-    font-size: 14px;
-}
-
     /* HERO */
 
 .hero {
@@ -160,6 +154,7 @@ body {
 
 .btn-descubrir:hover {
     background-color: #A1B795;
+    text-decoration:underline;
 }
 
 .btn-crear {
@@ -178,6 +173,7 @@ body {
 
 .btn-crear:hover {
     background-color: #A1B795;
+    text-decoration:underline;
 }
 
 .hero-imagen {
@@ -357,4 +353,17 @@ footer p {
     color:#597050;
     margin-top:4px;
     line-height:1;
+}
+
+
+.btn-cesta {
+    color: #2F2A2D;
+    font-size: 14px;
+    font-family: Georgia, serif;
+    text-decoration: none;
+}
+
+.btn-cesta:hover {
+    color: #597050;
+    text-decoration: underline;
 }

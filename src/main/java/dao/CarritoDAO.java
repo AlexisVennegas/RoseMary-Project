@@ -12,11 +12,11 @@ import util.HibernateUtil;
 
 public class CarritoDAO {
 
-    // DEVUELVE las lineas del carrito de un usuario (con la flor ya cargada)
+    // DEVUELVE las líneas del carrito de un usuario (con la flor ya cargada)
     public List<CarritoFlor> listarLineas(Long idUsuario) {
         try (Session session = HibernateUtil.getSessionFactory().openSession()) {
-            // JOIN FETCH trae tambien la flor en la misma consulta, asi la JSP
-            // puede leer linea.flor.nombre aunque la sesion ya se haya cerrado
+            // JOIN FETCH trae también la flor en la misma consulta, asi la JSP
+            // puede leer linea.flor.nombre aunque la sesión ya se haya cerrado
             return session.createQuery(
                             "SELECT cf FROM CarritoFlor cf JOIN FETCH cf.flor "
                                     + "WHERE cf.carrito.cliente.id = :idUsuario ORDER BY cf.id",

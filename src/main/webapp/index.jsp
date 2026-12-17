@@ -26,8 +26,6 @@
     <nav class="navbar">
 
         <div class="menu-izquierda">
-            <a href="#">Ramos</a>
-            <a href="#">Eventos</a>
             <a href="#">Catálogo</a>
             <a href="#">Crea tu ramo</a>
         </div>
@@ -44,9 +42,7 @@
 
             <a href="#">Contacto</a>
 
-            <button class="btn-cesta">
-                Cesta
-            </button>
+            <a href="#" class="btn-cesta">Cesta</a>
 
             <% if (usuario != null) { %>
 

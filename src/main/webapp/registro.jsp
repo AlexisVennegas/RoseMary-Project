@@ -30,8 +30,6 @@
     <nav class="navbar">
 
         <div class="menu-izquierda">
-            <a href="#">Ramos</a>
-            <a href="#">Eventos</a>
             <a href="#">Catálogo</a>
             <a href="#">Crea tu ramo</a>
         </div>

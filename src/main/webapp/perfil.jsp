@@ -34,8 +34,6 @@
     <nav class="navbar">
 
         <div class="menu-izquierda">
-            <a href="#">Ramos</a>
-            <a href="#">Eventos</a>
             <a href="#">Catálogo</a>
             <a href="#">Crea tu ramo</a>
         </div>
@@ -78,7 +76,8 @@
                 Cerrar sesión
             </a>
 
-            <form action="eliminarCuenta" method="post">
+            <form action="eliminarCuenta" method="post"
+                  onsubmit="return confirm('¿Estás seguro/a de que quieres dar de baja tu cuenta? Esta acción no se puede deshacer.');">
 
                 <button type="submit" class="btn-rojo">
                     Darme de baja
