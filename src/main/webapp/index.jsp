@@ -36,10 +36,6 @@
 
         <div class="menu-derecha">
 
-            <button class="btn-busqueda">
-                <img src="imagenes/lupa.png" alt="Buscar">
-            </button>
-
             <details class="contacto">
                 <summary>Contacto</summary>
 
