@@ -40,7 +40,21 @@
                 <img src="imagenes/lupa.png" alt="Buscar">
             </button>
 
-            <a href="#">Contacto</a>
+            <details class="contacto">
+                <summary>Contacto</summary>
+
+                <div class="contacto-desplegable">
+                    <p class="contacto-titulo">Contacta con nosotros</p>
+
+                    <p>📞 Teléfono</p>
+                    <a href="tel:612345678">+34 612 345 678</a>
+
+                    <p>🌸 Síguenos</p>
+                    <a href="#">Instagram</a>
+                    <a href="#">TikTok</a>
+                    <a href="#">Facebook</a>
+                </div>
+            </details>
 
             <a href="#" class="btn-cesta">Cesta</a>
 
