@@ -152,3 +152,67 @@ form button:hover{
 .checkbox-grupo label{
     font-weight: normal;
 }
+
+/* CONTACTO DESPLEGABLE */
+
+.contacto {
+    position: relative;
+}
+
+.contacto summary {
+    list-style: none;
+    cursor: pointer;
+    font-size: 14px;
+    color: #2F2A2D;
+}
+
+.contacto summary::-webkit-details-marker {
+    display: none;
+}
+
+.contacto summary:hover {
+    color: #597050;
+    text-decoration: underline;
+}
+
+.contacto-desplegable {
+    position: absolute;
+    top: 30px;
+    right: 0;
+    width: 230px;
+    padding: 20px;
+
+    background-color: #FFF8F4;
+    border: 1px solid #e5ded8;
+    border-radius: 10px;
+
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+
+    z-index: 100;
+}
+
+.contacto-titulo {
+    color: #597050;
+    font-size: 16px;
+    font-weight: bold;
+}
+
+.contacto-desplegable p {
+    font-size: 13px;
+    color: #597050;
+}
+
+.contacto-desplegable a {
+    color: #2F2A2D;
+    font-size: 13px;
+    text-decoration: none;
+}
+
+.contacto-desplegable a:hover {
+    color: #597050;
+    text-decoration: underline;
+}
