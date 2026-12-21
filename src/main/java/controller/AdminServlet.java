@@ -13,7 +13,7 @@ import java.math.BigDecimal;
 import java.nio.file.Files;
 import java.nio.file.StandardCopyOption;
 import java.util.List;
-
+import javax.servlet.http.HttpSession;
 import javax.servlet.ServletException;
 import javax.servlet.annotation.MultipartConfig;
 import javax.servlet.annotation.WebServlet;
@@ -29,7 +29,7 @@ import javax.servlet.http.Part;
  *                         - accion = "eliminar"  -> elimina
  *                         - id vacio             -> crea
  *                         - id con valor         -> actualiza
- * El AuthFilter ya ha comprobado antes que hay sesion y que el rol es ADMIN.
+ * Se comprueba que ha comprobado antes que hay sesion y que el rol es ADMIN.
  */
 @WebServlet("/admin/*")
 @MultipartConfig
@@ -38,6 +38,30 @@ public class AdminServlet extends HttpServlet {
     @Override
     protected void doGet(HttpServletRequest request, HttpServletResponse response)
             throws ServletException, IOException {
+
+        //Para evitar que un cliente acceda al panel del administrador
+        // Compruebo que el usuario ha iniciado sesión
+        HttpSession session = request.getSession(false);
+
+        Usuario usuario = null;
+
+        if (session != null) {
+            usuario = (Usuario) session.getAttribute("usuario");
+        }
+
+        // Si no ha iniciado sesión, lo mando al login
+        if (usuario == null) {
+            response.sendRedirect(request.getContextPath() + "/login.jsp");
+            return;
+        }
+
+        // Si no es administrador, lo mando al inicio
+        if (!"ADMIN".equals(usuario.getRol())) {
+            response.sendRedirect(request.getContextPath() + "/index.jsp");
+            return;
+        }
+
+
         FlorDAO florDao = new FlorDAO();
         CategoriaDAO categoriaDAO = new CategoriaDAO();
 
@@ -57,6 +81,28 @@ public class AdminServlet extends HttpServlet {
     @Override
     protected void doPost(HttpServletRequest request, HttpServletResponse response)
             throws ServletException, IOException {
+
+        //Para evitar que un cliente acceda al panel de administrador
+        // Para evitar que un cliente pueda modificar las flores
+        HttpSession session = request.getSession(false);
+
+        Usuario usuario = null;
+
+        if (session != null) {
+            usuario = (Usuario) session.getAttribute("usuario");
+        }
+
+        // Si no ha iniciado sesión, lo mando al login
+        if (usuario == null) {
+            response.sendRedirect(request.getContextPath() + "/login.jsp");
+            return;
+        }
+
+        // Si no es administrador, lo mando al inicio
+        if (!"ADMIN".equals(usuario.getRol())) {
+            response.sendRedirect(request.getContextPath() + "/index.jsp");
+            return;
+        }
 
         request.setCharacterEncoding("UTF-8");   // para que lleguen bien las tildes
 

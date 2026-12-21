@@ -58,7 +58,10 @@
 
                 <div class="perfil-usuario">
 
-                    <a href="perfil.jsp" class="btn-login">
+                    <%-- Compruebo si el usuario es administrador o cliente --%>
+
+                    <a href="<%= "ADMIN".equals(String.valueOf(usuario.getRol())) ? "admin" : "perfil.jsp" %>"
+                       class="btn-login">
 
                         <img src="imagenes/rosa_para_login.png" alt="Perfil">
 
@@ -140,7 +143,7 @@
                 <h2>Encuentra tu ramo favorito</h2>
             </div>
 
-            <a href="#" class="ver-ramos">
+            <a href="catalogo" class="ver-ramos">
                 Ver todos los ramos
                 <span>↗</span>
             </a>

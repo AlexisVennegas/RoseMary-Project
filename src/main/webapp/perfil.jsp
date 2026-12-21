@@ -1,11 +1,20 @@
 <%@ page contentType="text/html;charset=UTF-8" language="java" %>
 <%@ page import="model.Usuario" %>
 
+
 <%
+    //Para evitar que un cliente pueda acceder al perfil del administrador.
     Usuario usuario = (Usuario) session.getAttribute("usuario");
 
+    // Si no ha iniciado sesión, lo mando al login
     if (usuario == null) {
         response.sendRedirect("login.jsp");
+        return;
+    }
+
+    // Si es administrador, va al panel de administración
+    if ("ADMIN".equals(String.valueOf(usuario.getRol()))) {
+        response.sendRedirect("admin");
         return;
     }
 %>
