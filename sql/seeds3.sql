@@ -1,6 +1,9 @@
 -- =====================================================================
 -- ADMINISTRADOR DE ROSEMARY
 -- Cuenta de administrador para acceder al panel de administración
+-- Para entrar en el perfil del administrador
+    -- Correo: admin@rosemary.com
+    -- Contraseña: Secreta123
 -- =====================================================================
 
 USE rosemary;

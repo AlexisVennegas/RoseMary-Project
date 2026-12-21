@@ -43,9 +43,7 @@
 
             <a href="#">Contacto</a>
 
-            <button class="btn-cesta">
-                Cesta
-            </button>
+            <a href="#" class="btn-cesta">Cesta</a>
 
             <% if (usuario != null) { %>
 
